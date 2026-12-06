@@ -12,10 +12,22 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 
 #: tmainform.button1.caption
+msgctxt "tmainform.button1.caption"
 msgid "Start"
 msgstr "Старт"
 
 #: tmainform.button2.caption
+msgctxt "tmainform.button2.caption"
+msgid "Stop"
+msgstr "Стоп"
+
+#: tmainform.button3.caption
+msgctxt "tmainform.button3.caption"
+msgid "Start"
+msgstr "Старт"
+
+#: tmainform.button4.caption
+msgctxt "tmainform.button4.caption"
 msgid "Stop"
 msgstr "Стоп"
 
@@ -24,58 +36,145 @@ msgid "AutoSSH v0.1"
 msgstr ""
 
 #: tmainform.edit1.hint
+msgctxt "tmainform.edit1.hint"
 msgid "Server IP or Domain"
 msgstr "IP сервера или Домен"
 
+#: tmainform.edit12.text
+msgctxt "tmainform.edit12.text"
+msgid "2222"
+msgstr ""
+
 #: tmainform.edit2.hint
+msgctxt "tmainform.edit2.hint"
 msgid "Default: 22"
 msgstr "По умолчанию: 22"
 
 #: tmainform.edit2.text
+msgctxt "tmainform.edit2.text"
 msgid "22"
 msgstr ""
 
 #: tmainform.edit3.hint
+msgctxt "tmainform.edit3.hint"
 msgid "Default: root"
 msgstr "По умолчанию: root"
 
 #: tmainform.edit3.text
+msgctxt "tmainform.edit3.text"
 msgid "root"
 msgstr ""
 
 #: tmainform.edit6.text
+msgctxt "tmainform.edit6.text"
 msgid "2222"
 msgstr ""
 
+#: tmainform.edit7.hint
+msgctxt "tmainform.edit7.hint"
+msgid "Server IP or Domain"
+msgstr "IP сервера или Домен"
+
+#: tmainform.edit8.hint
+msgctxt "tmainform.edit8.hint"
+msgid "Default: 22"
+msgstr "По умолчанию: 22"
+
+#: tmainform.edit8.text
+msgctxt "tmainform.edit8.text"
+msgid "22"
+msgstr ""
+
+#: tmainform.edit9.hint
+msgctxt "tmainform.edit9.hint"
+msgid "Default: root"
+msgstr "По умолчанию: root"
+
+#: tmainform.edit9.text
+msgctxt "tmainform.edit9.text"
+msgid "root"
+msgstr ""
+
 #: tmainform.hidepassbtn.hint
+msgctxt "tmainform.hidepassbtn.hint"
+msgid "Show/Hide"
+msgstr "Показать/Скрыть"
+
+#: tmainform.hidepassbtn1.hint
+msgctxt "tmainform.hidepassbtn1.hint"
 msgid "Show/Hide"
 msgstr "Показать/Скрыть"
 
 #: tmainform.label1.caption
-msgid "CONNECTING TO SERVER..."
-msgstr "ПОДКЛЮЧЕНИЕ К СЕРВЕРУ..."
+msgctxt "tmainform.label1.caption"
+msgid "TUNNEL - 1"
+msgstr "ТУННЕЛЬ - 1"
+
+#: tmainform.label10.caption
+msgctxt "tmainform.label10.caption"
+msgid "SSH Port"
+msgstr ""
+
+#: tmainform.label11.caption
+msgctxt "tmainform.label11.caption"
+msgid "User"
+msgstr ""
+
+#: tmainform.label12.caption
+msgctxt "tmainform.label12.caption"
+msgid "Password"
+msgstr ""
+
+#: tmainform.label13.caption
+msgctxt "tmainform.label13.caption"
+msgid "Forward this server local port"
+msgstr "Прокинуть локальный порт сервера"
+
+#: tmainform.label14.caption
+msgctxt "tmainform.label14.caption"
+msgid "to my computer local port"
+msgstr "на локальный порт моего компа"
 
 #: tmainform.label2.caption
+msgctxt "tmainform.label2.caption"
 msgid "IP"
 msgstr ""
 
 #: tmainform.label3.caption
+msgctxt "tmainform.label3.caption"
 msgid "SSH Port"
 msgstr ""
 
+#: tmainform.label4.caption
+msgctxt "tmainform.label4.caption"
+msgid "TUNNEL - 2"
+msgstr "ТУННЕЛЬ - 2"
+
 #: tmainform.label5.caption
+msgctxt "tmainform.label5.caption"
 msgid "User"
 msgstr ""
 
 #: tmainform.label6.caption
+msgctxt "tmainform.label6.caption"
 msgid "Password"
 msgstr ""
 
 #: tmainform.label7.caption
+msgctxt "tmainform.label7.caption"
 msgid "Forward this server local port"
 msgstr "Прокинуть локальный порт сервера"
 
 #: tmainform.label8.caption
+msgctxt "tmainform.label8.caption"
 msgid "to my computer local port"
 msgstr "на локальный порт моего компа"
 
+#: tmainform.label9.caption
+msgctxt "tmainform.label9.caption"
+msgid "IP"
+msgstr ""
+
+#: unit1.slocalportisbusy
+msgid "Local port is in use by another connection!"
+msgstr "Локальный порт занят другим подключением!"

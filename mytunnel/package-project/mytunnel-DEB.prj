@@ -2,7 +2,7 @@
 name=mytunnel
 
 [VERSION]
-version=0.1
+version=0.2
 
 [RELEASE]
 release=0.mrx10
@@ -31,7 +31,7 @@ urlcopy=https://github.com/AKotov-dev/MyTunnel
 license=GPL-3.0-or-later
 
 [DEPS]
-deps=libgtk2.0-0 openssh-client sshpass systemd
+deps=libgtk2.0-0 openssh-client sshpass
 
 [META]
 meta=0
@@ -45,9 +45,10 @@ deb=1
 [FILES]
 0=/usr/share/pixmaps/mytunnel.png
 1=/etc/systemd/user/mytunnel.service
-2=/usr/share/applications/mytunnel.desktop
-3=/usr/share/mytunnel/
-4=/usr/share/doc/mytunnel/
+2=/etc/systemd/user/mytunnel2.service
+3=/usr/share/applications/mytunnel.desktop
+4=/usr/share/mytunnel/
+5=/usr/share/doc/mytunnel/
 
 [AFTERINSTALL]
 0=#!/bin/bash
@@ -72,6 +73,10 @@ devtool=Lazarus
 toolversion=4.4
 
 [INFO]
-0=v0.1
-1=+ Initial Release
+0=v0.2
+1=+ Creation of two tunnels
 2=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
+3=
+4=v0.1
+5=+ Initial Release
+6=+ RPM/DEB packages for Mageia/Fedora/Ubuntu

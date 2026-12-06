@@ -17,6 +17,7 @@ type
   protected
     procedure Execute; override;
     procedure ShowRunningStatus;
+    procedure ShowRunningStatus2;
   end;
 
 implementation
@@ -66,6 +67,18 @@ begin
       S.LoadFromStream(ExProcess.Output);
       Synchronize(@ShowRunningStatus);
 
+      //Соединение - 2
+      ExProcess.Parameters.Clear;
+      ExProcess.Parameters.Add('-c');
+      ExProcess.Parameters.Add(
+        'systemctl --user is-active mytunnel2.service 2>/dev/null');
+
+      ExProcess.Execute;
+
+      S.Clear;
+      S.LoadFromStream(ExProcess.Output);
+      Synchronize(@ShowRunningStatus2);
+
       Sleep(1000); // чуть реже опрашиваем
     end;
   finally
@@ -81,6 +94,16 @@ begin
     MainForm.Shape1.Brush.Color := clYellow;
 
   MainForm.Shape1.Repaint;
+end;
+
+procedure TStatusTRD.ShowRunningStatus2;
+begin
+  if (S.Count > 0) and (Trim(S[0]) = 'active') then
+    MainForm.Shape2.Brush.Color := clLime
+  else
+    MainForm.Shape2.Brush.Color := clYellow;
+
+  MainForm.Shape2.Repaint;
 end;
 
 end.

@@ -2,10 +2,22 @@ msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8"
 
 #: tmainform.button1.caption
+msgctxt "tmainform.button1.caption"
 msgid "Start"
 msgstr ""
 
 #: tmainform.button2.caption
+msgctxt "tmainform.button2.caption"
+msgid "Stop"
+msgstr ""
+
+#: tmainform.button3.caption
+msgctxt "tmainform.button3.caption"
+msgid "Start"
+msgstr ""
+
+#: tmainform.button4.caption
+msgctxt "tmainform.button4.caption"
 msgid "Stop"
 msgstr ""
 
@@ -14,58 +26,146 @@ msgid "AutoSSH v0.1"
 msgstr ""
 
 #: tmainform.edit1.hint
+msgctxt "tmainform.edit1.hint"
 msgid "Server IP or Domain"
 msgstr ""
 
+#: tmainform.edit12.text
+msgctxt "tmainform.edit12.text"
+msgid "2222"
+msgstr ""
+
 #: tmainform.edit2.hint
+msgctxt "tmainform.edit2.hint"
 msgid "Default: 22"
 msgstr ""
 
 #: tmainform.edit2.text
+msgctxt "tmainform.edit2.text"
 msgid "22"
 msgstr ""
 
 #: tmainform.edit3.hint
+msgctxt "tmainform.edit3.hint"
 msgid "Default: root"
 msgstr ""
 
 #: tmainform.edit3.text
+msgctxt "tmainform.edit3.text"
 msgid "root"
 msgstr ""
 
 #: tmainform.edit6.text
+msgctxt "tmainform.edit6.text"
 msgid "2222"
 msgstr ""
 
+#: tmainform.edit7.hint
+msgctxt "tmainform.edit7.hint"
+msgid "Server IP or Domain"
+msgstr ""
+
+#: tmainform.edit8.hint
+msgctxt "tmainform.edit8.hint"
+msgid "Default: 22"
+msgstr ""
+
+#: tmainform.edit8.text
+msgctxt "tmainform.edit8.text"
+msgid "22"
+msgstr ""
+
+#: tmainform.edit9.hint
+msgctxt "tmainform.edit9.hint"
+msgid "Default: root"
+msgstr ""
+
+#: tmainform.edit9.text
+msgctxt "tmainform.edit9.text"
+msgid "root"
+msgstr ""
+
 #: tmainform.hidepassbtn.hint
+msgctxt "tmainform.hidepassbtn.hint"
+msgid "Show/Hide"
+msgstr ""
+
+#: tmainform.hidepassbtn1.hint
+msgctxt "tmainform.hidepassbtn1.hint"
 msgid "Show/Hide"
 msgstr ""
 
 #: tmainform.label1.caption
-msgid "CONNECTING TO SERVER..."
+msgctxt "tmainform.label1.caption"
+msgid "TUNNEL - 1"
+msgstr ""
+
+#: tmainform.label10.caption
+msgctxt "tmainform.label10.caption"
+msgid "SSH Port"
+msgstr ""
+
+#: tmainform.label11.caption
+msgctxt "tmainform.label11.caption"
+msgid "User"
+msgstr ""
+
+#: tmainform.label12.caption
+msgctxt "tmainform.label12.caption"
+msgid "Password"
+msgstr ""
+
+#: tmainform.label13.caption
+msgctxt "tmainform.label13.caption"
+msgid "Forward this server local port"
+msgstr ""
+
+#: tmainform.label14.caption
+msgctxt "tmainform.label14.caption"
+msgid "to my computer local port"
 msgstr ""
 
 #: tmainform.label2.caption
+msgctxt "tmainform.label2.caption"
 msgid "IP"
 msgstr ""
 
 #: tmainform.label3.caption
+msgctxt "tmainform.label3.caption"
 msgid "SSH Port"
 msgstr ""
 
+#: tmainform.label4.caption
+msgctxt "tmainform.label4.caption"
+msgid "TUNNEL - 2"
+msgstr ""
+
 #: tmainform.label5.caption
+msgctxt "tmainform.label5.caption"
 msgid "User"
 msgstr ""
 
 #: tmainform.label6.caption
+msgctxt "tmainform.label6.caption"
 msgid "Password"
 msgstr ""
 
 #: tmainform.label7.caption
+msgctxt "tmainform.label7.caption"
 msgid "Forward this server local port"
 msgstr ""
 
 #: tmainform.label8.caption
+msgctxt "tmainform.label8.caption"
 msgid "to my computer local port"
+msgstr ""
+
+#: tmainform.label9.caption
+msgctxt "tmainform.label9.caption"
+msgid "IP"
+msgstr ""
+
+#: unit1.slocalportisbusy
+msgid "Local port is in use by another connection!"
 msgstr ""
 
