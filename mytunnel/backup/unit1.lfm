@@ -743,7 +743,7 @@ object MainForm: TMainForm
       Width = 120
       BorderSpacing.Left = 4
       TabOrder = 5
-      Text = '2222'
+      Text = '2223'
     end
     object Button3: TButton
       AnchorSideRight.Control = GroupBox2
@@ -1053,7 +1053,7 @@ object MainForm: TMainForm
       Height = 37
       Hint = 'Show/Hide'
       Top = 86
-      Width = 45
+      Width = 37
       Anchors = [akTop, akLeft, akBottom]
       Glyph.Data = {
         36090000424D3609000000000000360000002800000018000000180000000100

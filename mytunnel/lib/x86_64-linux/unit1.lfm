@@ -626,7 +626,7 @@ object MainForm: TMainForm
       BorderSpacing.Left = 5
       ParentShowHint = False
       ShowHint = True
-      TabOrder = 0
+      TabOrder = 1
     end
     object Label10: TLabel
       AnchorSideLeft.Control = Label12
@@ -649,7 +649,7 @@ object MainForm: TMainForm
       Width = 200
       ParentShowHint = False
       ShowHint = True
-      TabOrder = 1
+      TabOrder = 2
       Text = '22'
     end
     object Label11: TLabel
@@ -673,7 +673,7 @@ object MainForm: TMainForm
       BorderSpacing.Left = 4
       ParentShowHint = False
       ShowHint = True
-      TabOrder = 2
+      TabOrder = 4
       Text = 'root'
     end
     object Edit10: TEdit
@@ -688,7 +688,7 @@ object MainForm: TMainForm
       BorderSpacing.Left = 4
       EchoMode = emPassword
       PasswordChar = '*'
-      TabOrder = 3
+      TabOrder = 5
     end
     object Label12: TLabel
       AnchorSideTop.Control = Label11
@@ -718,7 +718,7 @@ object MainForm: TMainForm
       Top = 142
       Width = 120
       BorderSpacing.Left = 4
-      TabOrder = 4
+      TabOrder = 6
     end
     object Label14: TLabel
       AnchorSideLeft.Control = Edit11
@@ -742,8 +742,8 @@ object MainForm: TMainForm
       Top = 142
       Width = 120
       BorderSpacing.Left = 4
-      TabOrder = 5
-      Text = '2222'
+      TabOrder = 7
+      Text = '2223'
     end
     object Button3: TButton
       AnchorSideRight.Control = GroupBox2
@@ -755,7 +755,7 @@ object MainForm: TMainForm
       Anchors = [akTop, akRight]
       BorderSpacing.Right = 8
       Caption = 'Start'
-      TabOrder = 6
+      TabOrder = 0
       OnClick = Button3Click
     end
     object Button4: TButton
@@ -772,7 +772,7 @@ object MainForm: TMainForm
       BorderSpacing.Top = 4
       BorderSpacing.Right = 8
       Caption = 'Stop'
-      TabOrder = 7
+      TabOrder = 3
       OnClick = Button4Click
     end
     object Shape2: TShape

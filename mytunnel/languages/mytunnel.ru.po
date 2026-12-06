@@ -42,7 +42,7 @@ msgstr "IP сервера или Домен"
 
 #: tmainform.edit12.text
 msgctxt "tmainform.edit12.text"
-msgid "2222"
+msgid "2223"
 msgstr ""
 
 #: tmainform.edit2.hint
@@ -178,3 +178,4 @@ msgstr ""
 #: unit1.slocalportisbusy
 msgid "Local port is in use by another connection!"
 msgstr "Локальный порт занят другим подключением!"
+
