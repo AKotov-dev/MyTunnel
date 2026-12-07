@@ -74,14 +74,15 @@ toolversion=4.4
 
 [INFO]
 0=v0.3
-1=+ Added: -o ServerAliveInterval=60 -o ServerAliveCountMax=3
-2=+ Added: -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
-3=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
-4=
-5=v0.2
-6=+ Creation of two tunnels
-7=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
-8=
-9=v0.1
-10=+ Initial Release
-11=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
+1=+ Improved connectivity and control
+2=+ Added: -o ServerAliveInterval=30 -o ServerAliveCountMax=3
+3=+ Added: -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+4=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
+5=
+6=v0.2
+7=+ Creation of two tunnels
+8=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
+9=
+10=v0.1
+11=+ Initial Release
+12=+ RPM/DEB packages for Mageia/Fedora/Ubuntu

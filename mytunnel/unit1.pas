@@ -279,10 +279,10 @@ begin
     }
 
     //-o StrictHostKeyChecking=accept-new или -o StrictHostKeyChecking=no
-    //-o ssh -o ServerAliveInterval=60 -o ServerAliveCountMax=3 - контроль туннеля каждые 60 секунд
+    //-o ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 - контроль туннеля каждые 60 секунд
     //-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null - отключить использование ~/.ssh/known_hosts
-    S.Add('sshpass -p ''' + Edit4.Text +
-      ''' ssh -o LogLevel=ERROR -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit2.Text + ' -L ' + Edit6.Text + ':127.0.0.1:' + Edit5.Text + ' root@' + Edit1.Text);
+    S.Add('exec sshpass -p ''' + Edit4.Text +
+      ''' ssh -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit2.Text + ' -L ' + Edit6.Text + ':127.0.0.1:' + Edit5.Text + ' root@' + Edit1.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/start.sh');
 
@@ -365,10 +365,10 @@ begin
   }
 
     //-o StrictHostKeyChecking=accept-new или -o StrictHostKeyChecking=no
-    //-o ssh -o ServerAliveInterval=60 -o ServerAliveCountMax=3 - контроль туннеля каждые 60 секунд
+    //-o ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 - контроль туннеля каждые 60 секунд
     //-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null - отключить использование ~/.ssh/known_hosts
-    S.Add('sshpass -p ''' + Edit10.Text +
-      ''' ssh -o LogLevel=ERROR -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit8.Text + ' -L ' + Edit12.Text + ':127.0.0.1:' + Edit11.Text + ' root@' + Edit7.Text);
+    S.Add('exec sshpass -p ''' + Edit10.Text +
+      ''' ssh -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit8.Text + ' -L ' + Edit12.Text + ':127.0.0.1:' + Edit11.Text + ' root@' + Edit7.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/start2.sh');
 
