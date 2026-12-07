@@ -69,7 +69,8 @@ type
   private
 
   public
-    SERVER_IP_PREV, SERVER_PORT_PREV, SERVER_IP_PREV2, SERVER_PORT_PREV2, CONF: string;
+    // Для работы с ~/.ssh/known_hosts SERVER_IP_PREV, SERVER_PORT_PREV, SERVER_IP_PREV2, SERVER_PORT_PREV2
+    CONF: string;
 
   end;
 
@@ -254,8 +255,10 @@ begin
     S.Add('#!/bin/bash');
     S.Add('');
 
+    // Для работы с ~/.ssh/known_hosts
+   {
     //Если это не первый запуск
-    if (SERVER_IP_PREV <> '') and (SERVER_PORT_PREV <> '') then
+   if (SERVER_IP_PREV <> '') and (SERVER_PORT_PREV <> '') then
     begin
       //Очищаем старые ключи (переменные уже в памяти после загрузки формы)
       if SERVER_PORT_PREV = '22' then
@@ -267,23 +270,26 @@ begin
       S.Add('');
     end;
 
+
     //Получаем ключи с сервера (если сервер переустанавливался и сменил ip)
     S.Add('ssh-keyscan -q -p "' + Edit2.Text + '" "' + Edit1.Text +
       '" >> ~/.ssh/known_hosts');
 
     S.Add('');
+    }
 
     //-o StrictHostKeyChecking=accept-new или -o StrictHostKeyChecking=no
+    //-o ssh -o ServerAliveInterval=60 -o ServerAliveCountMax=3 - контроль туннеля каждые 60 секунд
+    //-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null - отключить использование ~/.ssh/known_hosts
     S.Add('sshpass -p ''' + Edit4.Text +
-      ''' ssh -o StrictHostKeyChecking=accept-new -o ExitOnForwardFailure=yes -N -p ' +
-      Edit2.Text + ' -L ' + Edit6.Text + ':127.0.0.1:' + Edit5.Text +
-      ' root@' + Edit1.Text);
+      ''' ssh -o LogLevel=ERROR -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit2.Text + ' -L ' + Edit6.Text + ':127.0.0.1:' + Edit5.Text + ' root@' + Edit1.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/start.sh');
 
     //Запоминаем новые данные переменных для последующей чистки
-    SERVER_IP_PREV := Edit1.Text;
+  {  SERVER_IP_PREV := Edit1.Text;
     SERVER_PORT_PREV := Edit2.Text;
+  }
 
     //Сохраняем данные подключения
     SaveConnection;
@@ -336,7 +342,8 @@ begin
     S.Add('#!/bin/bash');
     S.Add('');
 
-    //Если это не первый запуск
+    // Для работы с ~/.ssh/known_hosts
+  {  //Если это не первый запуск
     if (SERVER_IP_PREV2 <> '') and (SERVER_PORT_PREV2 <> '') then
     begin
       //Очищаем старые ключи (переменные уже в памяти после загрузки формы)
@@ -355,18 +362,20 @@ begin
 
     S.Add('');
 
+  }
+
     //-o StrictHostKeyChecking=accept-new или -o StrictHostKeyChecking=no
+    //-o ssh -o ServerAliveInterval=60 -o ServerAliveCountMax=3 - контроль туннеля каждые 60 секунд
+    //-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null - отключить использование ~/.ssh/known_hosts
     S.Add('sshpass -p ''' + Edit10.Text +
-      ''' ssh -o StrictHostKeyChecking=accept-new -o ExitOnForwardFailure=yes -N -p ' +
-      Edit8.Text + ' -L ' + Edit12.Text + ':127.0.0.1:' + Edit11.Text +
-      ' root@' + Edit7.Text);
+      ''' ssh -o LogLevel=ERROR -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit8.Text + ' -L ' + Edit12.Text + ':127.0.0.1:' + Edit11.Text + ' root@' + Edit7.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/start2.sh');
 
-    //Запоминаем новые данные переменных для последующей чистки
+  {  //Запоминаем новые данные переменных для последующей чистки
     SERVER_IP_PREV2 := Edit7.Text;
     SERVER_PORT_PREV2 := Edit8.Text;
-
+  }
     //Сохраняем данные подключения
     SaveConnection;
 
@@ -402,12 +411,13 @@ begin
 
   //Запоминаем рабочие данные для очистки ключей из ~/.ssh/known_hosts
   // Соединение - 1
-  SERVER_IP_PREV := Edit1.Text;
+{  SERVER_IP_PREV := Edit1.Text;
   SERVER_PORT_PREV := Edit2.Text;
 
   // Соединение - 2
   SERVER_IP_PREV2 := Edit7.Text;
   SERVER_PORT_PREV2 := Edit8.Text;
+ }
 
   MainForm.Caption := Application.Title;
 

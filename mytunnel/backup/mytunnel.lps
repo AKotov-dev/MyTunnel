@@ -41,7 +41,7 @@
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="19"/>
-        <UsageCount Value="31"/>
+        <UsageCount Value="32"/>
       </Unit>
       <Unit>
         <Filename Value="unit1.pas"/>
@@ -51,8 +51,9 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="Unit1"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="13"/>
-        <UsageCount Value="31"/>
+        <TopLine Value="274"/>
+        <CursorPos X="80" Y="285"/>
+        <UsageCount Value="32"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
@@ -62,7 +63,7 @@
         <UnitName Value="StatusTRD"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="17"/>
-        <UsageCount Value="30"/>
+        <UsageCount Value="31"/>
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">

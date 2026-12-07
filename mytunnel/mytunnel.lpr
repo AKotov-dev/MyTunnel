@@ -55,7 +55,7 @@ begin
   }
 begin
   RequireDerivedFormResource := True;
-  Application.Title:='MyTunnel v0.2';
+  Application.Title:='MyTunnel v0.3';
   Application.Scaled:=True;
   {$PUSH}
   {$WARN 5044 OFF}
