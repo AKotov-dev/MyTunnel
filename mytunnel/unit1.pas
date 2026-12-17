@@ -214,10 +214,13 @@ begin
     S.Add('#!/bin/bash');
     S.Add('');
     S.Add('sshpass -p ' + QuotedStr(Edit10.Text) + ' ' +
-      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p ' +
-      Edit8.Text + ' ' + Edit9.Text + '@' + Edit7.Text);
+      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p '
+      + Edit8.Text + ' ' + Edit9.Text + '@' + Edit7.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/mytunnel-shell2.sh');
+
+    //Сохраняем данные Подключения - 2
+    SaveConnection2;
 
     RunCommandASync(
       'chmod 700 ~/.config/mytunnel ~/.config/mytunnel/*.sh; gio launch /usr/share/applications/mytunnel-shell2.desktop');
@@ -246,10 +249,13 @@ begin
     S.Add('#!/bin/bash');
     S.Add('');
     S.Add('sshpass -p ' + QuotedStr(Edit4.Text) + ' ' +
-      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p ' +
-      Edit2.Text + ' ' + Edit3.Text + '@' + Edit1.Text);
+      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p '
+      + Edit2.Text + ' ' + Edit3.Text + '@' + Edit1.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/mytunnel-shell.sh');
+
+    //Сохраняем данные Подключения - 1
+    SaveConnection;
 
     RunCommandASync(
       'chmod 700 ~/.config/mytunnel ~/.config/mytunnel/*.sh; gio launch /usr/share/applications/mytunnel-shell.desktop');

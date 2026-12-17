@@ -66,6 +66,7 @@ type
     procedure SaveSettings;
     procedure LoadSettings;
     procedure SaveConnection;
+    procedure SaveConnection2;
     procedure HidePassBtnClick(Sender: TObject);
     procedure ShellBtn1Click(Sender: TObject);
     procedure ShellBtnClick(Sender: TObject);
@@ -144,7 +145,7 @@ begin
   end;
 end;
 
-//Сохранение данных соединения только по нажатию Start
+//Сохранение данных Cоединения - 1 только по нажатию Start
 procedure TMainForm.SaveConnection;
 var
   Ini: TIniFile;
@@ -159,6 +160,18 @@ begin
     Ini.WriteString('Connection', 'Edit5', Edit5.Text);
     Ini.WriteString('Connection', 'Edit6', Edit6.Text);
 
+  finally
+    Ini.Free;
+  end;
+end;
+
+//Сохранение данных Cоединения - 2 только по нажатию Start2
+procedure TMainForm.SaveConnection2;
+var
+  Ini: TIniFile;
+begin
+  Ini := TIniFile.Create(CONF);
+  try
     //Данные соединения - 2
     Ini.WriteString('Connection', 'Edit7', Edit7.Text);
     Ini.WriteString('Connection', 'Edit8', Edit8.Text);
@@ -192,19 +205,17 @@ begin
   Edit8.Text := Trim(Edit8.Text);
   Edit9.Text := Trim(Edit9.Text);
   Edit10.Text := Trim(Edit10.Text);
-  Edit11.Text := Trim(Edit11.Text);
-  Edit12.Text := Trim(Edit12.Text);
 
   if (Edit7.Text = '') or (Edit8.Text = '') or (Edit9.Text = '') or
-    (Edit10.Text = '') or (Edit11.Text = '') or (Edit12.Text = '') then Exit;
+    (Edit10.Text = '') then Exit;
 
   S := TStringList.Create; // Создаём строго перед try
   try
     S.Add('#!/bin/bash');
     S.Add('');
     S.Add('sshpass -p ' + QuotedStr(Edit10.Text) + ' ' +
-      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p ' +
-      Edit8.Text + ' ' + Edit9.Text + '@' + Edit7.Text);
+      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p '
+      + Edit8.Text + ' ' + Edit9.Text + '@' + Edit7.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/mytunnel-shell2.sh');
 
@@ -235,8 +246,8 @@ begin
     S.Add('#!/bin/bash');
     S.Add('');
     S.Add('sshpass -p ' + QuotedStr(Edit4.Text) + ' ' +
-      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p ' +
-      Edit2.Text + ' ' + Edit3.Text + '@' + Edit1.Text);
+      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p '
+      + Edit2.Text + ' ' + Edit3.Text + '@' + Edit1.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/mytunnel-shell.sh');
 
@@ -360,7 +371,7 @@ begin
     SERVER_PORT_PREV := Edit2.Text;
   }
 
-    //Сохраняем данные подключения
+    //Сохраняем данные Подключения - 1
     SaveConnection;
 
     // killall -9 sshpass mytunnel.sh; - уже в mytunnel.service
@@ -444,8 +455,8 @@ begin
     SERVER_IP_PREV2 := Edit7.Text;
     SERVER_PORT_PREV2 := Edit8.Text;
   }
-    //Сохраняем данные подключения
-    SaveConnection;
+    //Сохраняем данные Подключения - 2
+    SaveConnection2;
 
     // killall -9 sshpass mytunnel.sh; - уже в mytunnel.service
     RunCommandASync(
