@@ -9,7 +9,7 @@
 
 **Configuration files:** ~/.config/mytunnel
 
-![MyTunnel screenshot](./Screenshot2.png)
+![](./Screenshot3.png)
 
 ## About
 

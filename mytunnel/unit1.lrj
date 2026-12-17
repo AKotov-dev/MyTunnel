@@ -16,6 +16,7 @@
 {"hash":5941396,"name":"tmainform.button1.caption","sourcebytes":[83,116,97,114,116],"value":"Start"},
 {"hash":371552,"name":"tmainform.button2.caption","sourcebytes":[83,116,111,112],"value":"Stop"},
 {"hash":111392341,"name":"tmainform.hidepassbtn.hint","sourcebytes":[83,104,111,119,47,72,105,100,101],"value":"Show/Hide"},
+{"hash":152330716,"name":"tmainform.shellbtn.hint","sourcebytes":[83,83,72,32,84,101,114,109,105,110,97,108],"value":"SSH Terminal"},
 {"hash":43758850,"name":"tmainform.label4.caption","sourcebytes":[84,85,78,78,69,76,32,45,32,50],"value":"TUNNEL - 2"},
 {"hash":1248,"name":"tmainform.label9.caption","sourcebytes":[73,80],"value":"IP"},
 {"hash":161451438,"name":"tmainform.edit7.hint","sourcebytes":[83,101,114,118,101,114,32,73,80,32,111,114,32,68,111,109,97,105,110],"value":"Server IP or Domain"},
@@ -31,5 +32,6 @@
 {"hash":218451,"name":"tmainform.edit12.text","sourcebytes":[50,50,50,51],"value":"2223"},
 {"hash":5941396,"name":"tmainform.button3.caption","sourcebytes":[83,116,97,114,116],"value":"Start"},
 {"hash":371552,"name":"tmainform.button4.caption","sourcebytes":[83,116,111,112],"value":"Stop"},
-{"hash":111392341,"name":"tmainform.hidepassbtn1.hint","sourcebytes":[83,104,111,119,47,72,105,100,101],"value":"Show/Hide"}
+{"hash":111392341,"name":"tmainform.hidepassbtn1.hint","sourcebytes":[83,104,111,119,47,72,105,100,101],"value":"Show/Hide"},
+{"hash":152330716,"name":"tmainform.shellbtn1.hint","sourcebytes":[83,83,72,32,84,101,114,109,105,110,97,108],"value":"SSH Terminal"}
 ]}

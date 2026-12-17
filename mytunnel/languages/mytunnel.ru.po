@@ -175,7 +175,16 @@ msgctxt "tmainform.label9.caption"
 msgid "IP"
 msgstr ""
 
+#: tmainform.shellbtn.hint
+msgctxt "tmainform.shellbtn.hint"
+msgid "SSH Terminal"
+msgstr "Терминал SSH"
+
+#: tmainform.shellbtn1.hint
+msgctxt "tmainform.shellbtn1.hint"
+msgid "SSH Terminal"
+msgstr "Терминал SSH"
+
 #: unit1.slocalportisbusy
 msgid "Local port is in use by another connection!"
 msgstr "Локальный порт занят другим подключением!"
-

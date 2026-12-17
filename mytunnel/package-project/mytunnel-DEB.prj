@@ -2,7 +2,7 @@
 name=mytunnel
 
 [VERSION]
-version=0.3
+version=0.4
 
 [RELEASE]
 release=0.mrx10
@@ -47,8 +47,10 @@ deb=1
 1=/etc/systemd/user/mytunnel.service
 2=/etc/systemd/user/mytunnel2.service
 3=/usr/share/applications/mytunnel.desktop
-4=/usr/share/mytunnel/
-5=/usr/share/doc/mytunnel/
+4=/usr/share/applications/mytunnel-shell.desktop
+5=/usr/share/applications/mytunnel-shell2.desktop
+6=/usr/share/mytunnel/
+7=/usr/share/doc/mytunnel/
 
 [AFTERINSTALL]
 0=#!/bin/bash
@@ -73,15 +75,19 @@ devtool=Lazarus
 toolversion=4.4
 
 [INFO]
-0=v0.3
-1=+ Improved systemd services
-2=+ Tunnel creation scripts have been improved
-3=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
-4=
-5=v0.2
-6=+ Creation of two tunnels
+0=v0.4
+1=+ Quick SSH Terminal (1/2)
+2=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
+3=
+4=v0.3
+5=+ Improved systemd services
+6=+ Tunnel creation scripts have been improved
 7=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
 8=
-9=v0.1
-10=+ Initial Release
+9=v0.2
+10=+ Creation of two tunnels
 11=+ RPM/DEB packages for Mageia/Fedora/Ubuntu
+12=
+13=v0.1
+14=+ Initial Release
+15=+ RPM/DEB packages for Mageia/Fedora/Ubuntu

@@ -51,6 +51,8 @@ type
     Label9: TLabel;
     Shape1: TShape;
     Shape2: TShape;
+    ShellBtn: TSpeedButton;
+    ShellBtn1: TSpeedButton;
     procedure Button1Click(Sender: TObject);
     procedure Button2Click(Sender: TObject);
     procedure Button3Click(Sender: TObject);
@@ -65,6 +67,8 @@ type
     procedure LoadSettings;
     procedure SaveConnection;
     procedure HidePassBtnClick(Sender: TObject);
+    procedure ShellBtn1Click(Sender: TObject);
+    procedure ShellBtnClick(Sender: TObject);
 
   private
 
@@ -176,6 +180,75 @@ begin
     Edit4.PasswordChar := #0;
 end;
 
+
+//Быстрый терминал - 2
+//sshpass -p 'пароль' ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p порт_ssh пользователь@ip_сервера
+procedure TMainForm.ShellBtn1Click(Sender: TObject);
+var
+  S: TStringList;
+begin
+  //Уборка полей
+  Edit7.Text := Trim(Edit7.Text);
+  Edit8.Text := Trim(Edit8.Text);
+  Edit9.Text := Trim(Edit9.Text);
+  Edit10.Text := Trim(Edit10.Text);
+  Edit11.Text := Trim(Edit11.Text);
+  Edit12.Text := Trim(Edit12.Text);
+
+  if (Edit7.Text = '') or (Edit8.Text = '') or (Edit9.Text = '') or
+    (Edit10.Text = '') or (Edit11.Text = '') or (Edit12.Text = '') then Exit;
+
+  S := TStringList.Create; // Создаём строго перед try
+  try
+    S.Add('#!/bin/bash');
+    S.Add('');
+    S.Add('sshpass -p ' + QuotedStr(Edit10.Text) + ' ' +
+      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p ' +
+      Edit8.Text + ' ' + Edit9.Text + '@' + Edit7.Text);
+
+    S.SaveToFile(GetUserDir + '.config/mytunnel/mytunnel-shell2.sh');
+
+    RunCommandASync(
+      'chmod 700 ~/.config/mytunnel ~/.config/mytunnel/*.sh; gio launch /usr/share/applications/mytunnel-shell2.desktop');
+  finally
+    S.Free;
+  end;
+end;
+
+//Быстрый терминал - 1
+//sshpass -p 'пароль' ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p порт_ssh пользователь@ip_сервера
+procedure TMainForm.ShellBtnClick(Sender: TObject);
+var
+  S: TStringList;
+begin
+  // Сначала уборка и проверка, до создания объектов
+  Edit1.Text := Trim(Edit1.Text);
+  Edit2.Text := Trim(Edit2.Text);
+  Edit3.Text := Trim(Edit3.Text);
+  Edit4.Text := Trim(Edit4.Text);
+  Edit5.Text := Trim(Edit5.Text);
+  Edit6.Text := Trim(Edit6.Text);
+
+  if (Edit1.Text = '') or (Edit2.Text = '') or (Edit3.Text = '') or
+    (Edit4.Text = '') or (Edit5.Text = '') or (Edit6.Text = '') then Exit;
+
+  S := TStringList.Create; // Создаём строго перед try
+  try
+    S.Add('#!/bin/bash');
+    S.Add('');
+    S.Add('sshpass -p ' + QuotedStr(Edit4.Text) + ' ' +
+      'ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p ' +
+      Edit2.Text + ' ' + Edit3.Text + '@' + Edit1.Text);
+
+    S.SaveToFile(GetUserDir + '.config/mytunnel/mytunnel-shell.sh');
+
+    RunCommandASync(
+      'chmod 700 ~/.config/mytunnel ~/.config/mytunnel/*.sh; gio launch /usr/share/applications/mytunnel-shell.desktop');
+  finally
+    S.Free;
+  end;
+end;
+
 //Cинхронное выполнение команд
 procedure TMainForm.RunCommandASync(const CmdLine: string);
 var
@@ -230,27 +303,26 @@ procedure TMainForm.Button1Click(Sender: TObject);
 var
   S: TStringList;
 begin
+  //Уборка полей
+  Edit1.Text := Trim(Edit1.Text);
+  Edit2.Text := Trim(Edit2.Text);
+  Edit3.Text := Trim(Edit3.Text);
+  Edit4.Text := Trim(Edit4.Text);
+  Edit5.Text := Trim(Edit5.Text);
+  Edit6.Text := Trim(Edit6.Text);
+
+  //Порт занят другим соединением?
+  if Edit6.Text = Edit12.Text then
+  begin
+    MessageDlg(SLocalPortIsBusy, mtWarning, [mbOK], 0);
+    Exit;
+  end;
+
+  if (Edit1.Text = '') or (Edit2.Text = '') or (Edit3.Text = '') or
+    (Edit4.Text = '') or (Edit5.Text = '') or (Edit6.Text = '') then Exit;
+
+  S := TStringList.Create;
   try
-    S := TStringList.Create;
-
-    //Уборка полей
-    Edit1.Text := Trim(Edit1.Text);
-    Edit2.Text := Trim(Edit2.Text);
-    Edit3.Text := Trim(Edit3.Text);
-    Edit4.Text := Trim(Edit4.Text);
-    Edit5.Text := Trim(Edit5.Text);
-    Edit6.Text := Trim(Edit6.Text);
-
-    //Порт занят другим соединением?
-    if Edit6.Text = Edit12.Text then
-    begin
-      MessageDlg(SLocalPortIsBusy, mtWarning, [mbOK], 0);
-      Exit;
-    end;
-
-    if (Edit1.Text = '') or (Edit2.Text = '') or (Edit3.Text = '') or
-      (Edit4.Text = '') or (Edit5.Text = '') or (Edit6.Text = '') then Exit;
-
     //Создаём пускач
     S.Add('#!/bin/bash');
     S.Add('');
@@ -270,7 +342,6 @@ begin
       S.Add('');
     end;
 
-
     //Получаем ключи с сервера (если сервер переустанавливался и сменил ip)
     S.Add('ssh-keyscan -q -p "' + Edit2.Text + '" "' + Edit1.Text +
       '" >> ~/.ssh/known_hosts');
@@ -281,8 +352,8 @@ begin
     //-o StrictHostKeyChecking=accept-new или -o StrictHostKeyChecking=no
     //-o ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 - контроль туннеля каждые 60 секунд
     //-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null - отключить использование ~/.ssh/known_hosts
-    S.Add('exec sshpass -p ''' + Edit4.Text +
-      ''' ssh -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit2.Text + ' -L ' + Edit6.Text + ':127.0.0.1:' + Edit5.Text + ' root@' + Edit1.Text);
+    S.Add('exec sshpass -p ' + QuotedStr(Edit4.Text) +
+      ' ssh -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit2.Text + ' -L ' + Edit6.Text + ':127.0.0.1:' + Edit5.Text + ' root@' + Edit1.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/start.sh');
 
@@ -317,27 +388,26 @@ procedure TMainForm.Button3Click(Sender: TObject);
 var
   S: TStringList;
 begin
+  //Уборка полей
+  Edit7.Text := Trim(Edit7.Text);
+  Edit8.Text := Trim(Edit8.Text);
+  Edit9.Text := Trim(Edit9.Text);
+  Edit10.Text := Trim(Edit10.Text);
+  Edit11.Text := Trim(Edit11.Text);
+  Edit12.Text := Trim(Edit12.Text);
+
+  //Порт занят другим соединением?
+  if Edit12.Text = Edit6.Text then
+  begin
+    MessageDlg(SLocalPortIsBusy, mtWarning, [mbOK], 0);
+    Exit;
+  end;
+
+  if (Edit7.Text = '') or (Edit8.Text = '') or (Edit9.Text = '') or
+    (Edit10.Text = '') or (Edit11.Text = '') or (Edit12.Text = '') then Exit;
+
+  S := TStringList.Create;
   try
-    S := TStringList.Create;
-
-    //Уборка полей
-    Edit7.Text := Trim(Edit7.Text);
-    Edit8.Text := Trim(Edit8.Text);
-    Edit9.Text := Trim(Edit9.Text);
-    Edit10.Text := Trim(Edit10.Text);
-    Edit11.Text := Trim(Edit11.Text);
-    Edit12.Text := Trim(Edit12.Text);
-
-    //Порт занят другим соединением?
-    if Edit12.Text = Edit6.Text then
-    begin
-      MessageDlg(SLocalPortIsBusy, mtWarning, [mbOK], 0);
-      Exit;
-    end;
-
-    if (Edit7.Text = '') or (Edit8.Text = '') or (Edit9.Text = '') or
-      (Edit10.Text = '') or (Edit11.Text = '') or (Edit12.Text = '') then Exit;
-
     //Создаём пускач
     S.Add('#!/bin/bash');
     S.Add('');
@@ -367,8 +437,8 @@ begin
     //-o StrictHostKeyChecking=accept-new или -o StrictHostKeyChecking=no
     //-o ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 - контроль туннеля каждые 60 секунд
     //-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null - отключить использование ~/.ssh/known_hosts
-    S.Add('exec sshpass -p ''' + Edit10.Text +
-      ''' ssh -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit8.Text + ' -L ' + Edit12.Text + ':127.0.0.1:' + Edit11.Text + ' root@' + Edit7.Text);
+    S.Add('exec sshpass -p ' + QuotedStr(Edit10.Text) +
+      ' ssh -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -N -p ' + Edit8.Text + ' -L ' + Edit12.Text + ':127.0.0.1:' + Edit11.Text + ' root@' + Edit7.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/start2.sh');
 
@@ -387,7 +457,6 @@ begin
   finally
     S.Free;
   end;
-
 end;
 
 //Останов Соединение - 2
@@ -423,6 +492,9 @@ begin
 
   HidePassBtn.Width := HidePassBtn.Height;
   HidePassBtn1.Width := HidePassBtn1.Height;
+
+  ShellBtn.Width := ShellBtn.Height;
+  ShellBtn1.Width := ShellBtn1.Height;
 
   TStatusTRD.Create;
 end;
