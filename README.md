@@ -27,4 +27,8 @@ Connection settings are straightforward and intuitive. No additional instruction
 
 **Security note:** SSH credentials are stored locally. Make sure your configuration directory is accessible only to your user account.
 
+**Quick SSH Access**
+
+Use the terminal button next to the SSH port to open an SSH terminal session directly to your VPS. This is especially useful for the initial login, allowing you to quickly change the default root password without manually entering long and hard-to-read passwords in external SSH clients such as PuTTY.
+
 **Useful information:** [Accessing the 3x-ui panel through an SSH tunnel (Russian)](https://github.com/AKotov-dev/SReality/blob/main/doc/hide_3x-ui.md)
