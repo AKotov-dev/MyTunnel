@@ -1,12 +1,11 @@
 object MainForm: TMainForm
   Left = 318
   Height = 420
-  Top = 125
+  Top = 128
   Width = 760
   Caption = 'AutoSSH v0.1'
   ClientHeight = 420
   ClientWidth = 760
-  SessionProperties = 'Edit1.Text;Edit2.Text;Edit3.Text;Edit4.Text;Edit5.Text;Edit6.Text;Height;Width;Left;Top'
   LCLVersion = '4.4.0.0'
   OnClose = FormClose
   OnCreate = FormCreate

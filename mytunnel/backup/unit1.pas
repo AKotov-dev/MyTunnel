@@ -182,7 +182,7 @@ end;
 
 
 //Быстрый терминал - 2
-//sshpass -p 'astalavista_43651' ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p 65522 root@48.103.205.119
+//sshpass -p 'пароль' ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p порт_ssh пользователь@ip_сервера
 procedure TMainForm.ShellBtn1Click(Sender: TObject);
 var
   S: TStringList;
@@ -216,7 +216,7 @@ begin
 end;
 
 //Быстрый терминал - 1
-//sshpass -p 'astalavista_43651' ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p 65522 root@48.103.205.119
+//sshpass -p 'пароль' ssh -o ServerAliveInterval=60 -o StrictHostKeyChecking=no -p порт_ssh пользователь@ip_сервера
 procedure TMainForm.ShellBtnClick(Sender: TObject);
 var
   S: TStringList;
@@ -226,11 +226,9 @@ begin
   Edit2.Text := Trim(Edit2.Text);
   Edit3.Text := Trim(Edit3.Text);
   Edit4.Text := Trim(Edit4.Text);
-  Edit5.Text := Trim(Edit5.Text);
-  Edit6.Text := Trim(Edit6.Text);
 
   if (Edit1.Text = '') or (Edit2.Text = '') or (Edit3.Text = '') or
-    (Edit4.Text = '') or (Edit5.Text = '') or (Edit6.Text = '') then Exit;
+    (Edit4.Text = '') then Exit;
 
   S := TStringList.Create; // Создаём строго перед try
   try
