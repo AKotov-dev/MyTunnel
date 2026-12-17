@@ -219,6 +219,9 @@ begin
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/mytunnel-shell2.sh');
 
+    //Сохраняем данные Подключения - 2
+    SaveConnection2;
+
     RunCommandASync(
       'chmod 700 ~/.config/mytunnel ~/.config/mytunnel/*.sh; gio launch /usr/share/applications/mytunnel-shell2.desktop');
   finally
@@ -250,6 +253,9 @@ begin
       + Edit2.Text + ' ' + Edit3.Text + '@' + Edit1.Text);
 
     S.SaveToFile(GetUserDir + '.config/mytunnel/mytunnel-shell.sh');
+
+    //Сохраняем данные Подключения - 1
+    SaveConnection;
 
     RunCommandASync(
       'chmod 700 ~/.config/mytunnel ~/.config/mytunnel/*.sh; gio launch /usr/share/applications/mytunnel-shell.desktop');

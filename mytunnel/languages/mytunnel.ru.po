@@ -186,5 +186,5 @@ msgid "SSH Terminal"
 msgstr "Терминал SSH"
 
 #: unit1.slocalportisbusy
-msgid "Local port is in use by another connection!"
-msgstr "Локальный порт занят другим подключением!"
+msgid "Local port is in use by another tunnel!"
+msgstr "Локальный порт занят другим туннелем!"

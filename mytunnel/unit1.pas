@@ -80,7 +80,7 @@ type
   end;
 
 resourcestring
-  SLocalPortIsBusy = 'Local port is in use by another connection!';
+  SLocalPortIsBusy = 'Local port is in use by another tunnel!';
 
 
 var

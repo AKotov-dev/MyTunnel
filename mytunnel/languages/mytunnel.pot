@@ -176,6 +176,6 @@ msgid "SSH Terminal"
 msgstr ""
 
 #: unit1.slocalportisbusy
-msgid "Local port is in use by another connection!"
+msgid "Local port is in use by another tunnel!"
 msgstr ""
 

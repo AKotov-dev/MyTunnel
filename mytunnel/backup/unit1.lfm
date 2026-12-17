@@ -1,7 +1,7 @@
 object MainForm: TMainForm
-  Left = 318
+  Left = 317
   Height = 420
-  Top = 128
+  Top = 125
   Width = 760
   Caption = 'AutoSSH v0.1'
   ClientHeight = 420
